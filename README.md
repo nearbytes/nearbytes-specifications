@@ -13,6 +13,8 @@ Application-layer specs of the `nearbytes-app` UI live in `nearbytes-app/docs/sp
 - [`requirements/sync-discovery-v1.md`](requirements/sync-discovery-v1.md) — friend & sibling carriage, dataDir-anchored node identity, singleton-sync/plural-writers split (DISC-26, DISC-27.1–27.4)
 - [`requirements/sync-protocol-v1.md`](requirements/sync-protocol-v1.md) — `nearbytes.sync.v1` framed message protocol
 - [`requirements/sync-observability-v1.md`](requirements/sync-observability-v1.md) — state beacon, event bus, transport labels, CLI monitor, operational modes
+- [`requirements/sync-tracing-v1.md`](requirements/sync-tracing-v1.md) — full-stack protocol tracing: structured frames, layer coverage, correlation, invariant oracle, trace export (TRACE-xx)
+- [`requirements/identity-distribution-v1.md`](requirements/identity-distribution-v1.md) — who can read a profile's display name and how it is distributed: channel-scoped visibility, hub snapshots, mandatory signature verification (IDENT-xx)
 - [`requirements/benchmark-methodology-v1.md`](requirements/benchmark-methodology-v1.md) — methodology for `nearbytes-benchmarks`
 
 ## Engineering

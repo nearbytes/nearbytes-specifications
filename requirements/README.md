@@ -8,6 +8,8 @@ Normative requirements for clean-code packages (`nearbytes-crypto`, `nearbytes-l
 | [sync-discovery-v1.md](./sync-discovery-v1.md) | Sync discovery layer (Hyperswarm + mDNS), friend / sibling carriage, dataDir-anchored peer and instance identity, singleton-sync / plural-writers split |
 | [sync-protocol-v1.md](./sync-protocol-v1.md) | `nearbytes.sync.v1` framed anti-entropy protocol (`have` / `want` / `data`, local resume walk, `fromCursor` resume pages vs push hints, single-flight, blocks-first ordering) |
 | [sync-observability-v1.md](./sync-observability-v1.md) | State beacon, in-process event bus, transport labels, handshake failure UX, reference CLI (`nbf peers` / `monitor` / `whoami`) |
+| [sync-tracing-v1.md](./sync-tracing-v1.md) | Full-stack developer tracing: reference-passed sinks and single-module identity, structured frame schema, mandatory per-layer both-direction coverage, request/response correlation, trace-checkable spec invariants, JSONL trace artifacts |
+| [identity-distribution-v1.md](./identity-distribution-v1.md) | Identity visibility and distribution: channel-scoped readability, canonical record vs hub snapshot, mandatory profile-key verification (IDENT-01–IDENT-24) |
 | [benchmark-methodology-v1.md](./benchmark-methodology-v1.md) | Methodology for `nearbytes-benchmarks` (warm-cache loopback, $n{=}10$ medians, etc.) |
 
 ## Highlights of recent rule evolution

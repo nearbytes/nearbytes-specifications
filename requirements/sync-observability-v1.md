@@ -6,6 +6,16 @@ This document specifies how operators observe a running sync engine, how a write
 
 It complements `sync-discovery-v1.md` (DISC-27) and `sync-protocol-v1.md` (wire messages). It does **not** redefine anti-entropy semantics.
 
+Scope boundary with `sync-tracing-v1.md`: this document governs **operator**
+telemetry — health, throughput, peer inventory, and the daemon state beacon.
+Full-fidelity **developer** tracing of every protocol message in both
+directions (structured frames, correlation, invariant checking, trace export)
+is specified separately by `sync-tracing-v1.md` (TRACE-xx). The event bus of
+§3 is a strict subset of that trace stream: every `SyncEvent` has a
+corresponding trace frame, but most trace frames have no `SyncEvent`
+counterpart, and consumers needing wire-level detail MUST use TRACE-xx rather
+than widening the closed union of OBS-21.
+
 ## 1. Modes of operation
 
 | Mode | Who holds the lock | Network | How operators observe peers |
@@ -40,6 +50,8 @@ It complements `sync-discovery-v1.md` (DISC-27) and `sync-protocol-v1.md` (wire 
 | OBS-22 | A bounded ring buffer (reference: 256 events) MUST retain recent events for `SyncHandle.recentEvents()` and for mirroring into the state beacon. |
 | OBS-23 | `peer-connected` / `peer-disconnected` MUST include `remoteProfilePublicKey`, `remoteInstancePublicKey`, `transportLabel`, and `role` (`sibling` \| `friend`). |
 | OBS-24 | `block-sent`, `block-received`, and `event-received` MUST include byte counts and object identifiers sufficient for throughput aggregation (`stats`). |
+| OBS-25 | The event bus MUST NOT be extended to carry per-message wire detail (handshake frames, `delta`/`have`/`want`/`data` payloads, discovery attempts). Such detail belongs to the trace stream of `sync-tracing-v1.md`; OBS-21's union stays closed so exhaustive switches in operator tooling remain stable. |
+| OBS-26 | Every event emitted on this bus MUST also be observable as a trace frame per TRACE-20/21, carrying at least the same identity fields, so a single consumer can render operator events and wire detail on one timeline without joining two sources. |
 
 ## 4. Transport labels
 
