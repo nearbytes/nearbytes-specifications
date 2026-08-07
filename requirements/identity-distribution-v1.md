@@ -43,8 +43,9 @@ its members.
 | IDENT-12 | A snapshot MUST carry `ref = { channel, eventHash }` pointing at the canonical event in the profile's **own** channel, and `ref.channel` MUST equal the record's `k`. |
 | IDENT-13 | The snapshot and the record inside it MUST be signed by the **profile** keypair, never by the carrying channel's keypair. |
 | IDENT-14 | Distribution MUST be best-effort with respect to the hub operation that triggered it: failing to announce an identity MUST NOT fail the join, the hub edit, or the canonical publish. |
-| IDENT-15 | An implementation MUST NOT publish an identity for a profile the user has not published — absence of a published identity is a deliberate state, not an error to repair. |
-| IDENT-16 | Publication of the canonical record MUST remain an explicit user action. Distribution of an *already-published* record is automatic (IDENT-10/11); creating one is not. A node MUST NOT invent a display name, and MUST NOT publish on first run, on profile creation, or on hub join. |
+| IDENT-16 | An implementation SHOULD publish an identity automatically when a profile joins a hub and has no published record yet, using the profile's local name as the display name. Being unnameable in a hub one has joined is a worse default than being named by the label the user already chose. |
+| IDENT-16a | An auto-published record MUST use only a name the user supplied for that profile. An implementation MUST NOT derive a display name from the public key, the device, the account, or any other ambient source. |
+| IDENT-16b | An explicit publication MUST override an auto-published record and MUST NOT be silently re-overwritten by one. Auto-publication applies only while no record exists for that profile. |
 | IDENT-17 | Every shell MUST apply IDENT-10/11 over **the same set of hubs it actually joins**. Where a shell keeps its own registry of joined hubs separate from the parsed configuration, announcement MUST iterate the union of both; iterating only one silently announces to a subset, or to none, while reporting success. |
 | IDENT-18 | Announcement MUST be reported honestly: an implementation MUST state which hubs received the snapshot, and MUST NOT report a bare success when the set was empty. |
 
