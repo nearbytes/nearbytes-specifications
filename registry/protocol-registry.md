@@ -8,7 +8,10 @@ Its scope is naming and versioning discipline, not the payload rules of each ind
 
 Relationship note:
 
-1. the current provisional Nearbytes stack model is outlined in `application/hub-model-v0.2.md`.
+1. the layered stack model is summarised in §5 below; the hub/log substrate it
+   rests on is specified in `storage/log-api-v1.md`, and the transport layers
+   above it in `requirements/sync-discovery-v1.md` and
+   `requirements/sync-protocol-v1.md`.
 
 ## 1. Naming Rule
 
@@ -58,16 +61,41 @@ Some Nearbytes protocol families are specified as command/event-model documents 
 
 Current examples:
 
-1. hub/log model -> `application/hub-model-v0.2.md`
-2. file command semantics -> `application/file-commands-v0.2.md`
+1. hub/log model -> `storage/log-api-v1.md`
+2. file command semantics -> `application/file-events-v0.5.md`, with user-facing operations in `application/webdav-v2.md`
 3. visible event dependency refs -> `application/blockrefs-v0.1.md`
 4. file event/replay model -> `application/file-events-v0.4.md`, extended by `application/file-events-v0.5.md`
 5. hub-scoped chat record model -> `application/chat-v1.md`
-10. log routing + order-agnostic projection engine -> `storage/projection-engine-v1.md`
 6. local WebDAV projection for FILES -> `application/webdav-v1.md`, extended by `application/webdav-v2.md`
-7. identity management command semantics -> `identity/identity-management-v0.2.md`
-8. LAN sync transport family -> `transport/lan-sync-v0.4.md`
-9. LAN storage-command family -> `transport/storage-commands-v0.1.md`
+7. identity distribution and visibility -> `requirements/identity-distribution-v1.md`
+8. LAN sync transport family -> `requirements/sync-discovery-v1.md`
+9. LAN storage-command family -> `requirements/sync-protocol-v1.md`
+10. log routing + order-agnostic projection engine -> `storage/projection-engine-v1.md`
+
+### Superseded document lines
+
+Entries 1, 2, 7, 8 and 9 previously pointed at `application/hub-model-v0.2.md`,
+`application/file-commands-v0.2.md`, `identity/identity-management-v0.2.md`,
+`transport/lan-sync-v0.4.md` and `transport/storage-commands-v0.1.md`. Those
+paths resolved to nothing in this repository, and the redirection is worth
+recording because the reason is not obvious:
+
+- Two generations of these documents exist, and their version numbers run
+  *backwards*. The `v1` documents are the older, pre-opaque-event design line and
+  say so in their own headers; the `v0.2`/`v0.4` documents are the later
+  opaque-event line that superseded them.
+- Both generations lived in the previous-generation application repository,
+  which was retired when the current app was scaffolded from an unrelated
+  history. Neither line was ever published, so the references above pointed at
+  documents that exist only in that retired tree.
+
+The families themselves are live and are specified by the current documents
+listed above. Where the retired drafts diverge from what shipped they are not
+authoritative: `lan-sync-v0.4` specifies WebRTC data channels, whereas the
+implemented LAN transport is mDNS discovery over TCP with a DHT fallback per
+`requirements/sync-discovery-v1.md`, and the storage-command message family it
+assumed is the receiver-driven `have`/`want`/`data` protocol of
+`requirements/sync-protocol-v1.md`.
 
 ## 5. Provisional Stack View
 
