@@ -44,6 +44,17 @@ its members.
 | IDENT-13 | The snapshot and the record inside it MUST be signed by the **profile** keypair, never by the carrying channel's keypair. |
 | IDENT-14 | Distribution MUST be best-effort with respect to the hub operation that triggered it: failing to announce an identity MUST NOT fail the join, the hub edit, or the canonical publish. |
 | IDENT-15 | An implementation MUST NOT publish an identity for a profile the user has not published — absence of a published identity is a deliberate state, not an error to repair. |
+| IDENT-16 | Publication of the canonical record MUST remain an explicit user action. Distribution of an *already-published* record is automatic (IDENT-10/11); creating one is not. A node MUST NOT invent a display name, and MUST NOT publish on first run, on profile creation, or on hub join. |
+| IDENT-17 | Every shell MUST apply IDENT-10/11 over **the same set of hubs it actually joins**. Where a shell keeps its own registry of joined hubs separate from the parsed configuration, announcement MUST iterate the union of both; iterating only one silently announces to a subset, or to none, while reporting success. |
+| IDENT-18 | Announcement MUST be reported honestly: an implementation MUST state which hubs received the snapshot, and MUST NOT report a bare success when the set was empty. |
+
+> **Rationale (IDENT-17).** The two shells reach hubs differently: the desktop
+> app joins through the engine, whose configuration is the single list, while
+> the CLI registers volumes in a session store that is *not* the parsed config
+> volume list. An implementation that publishes over the config list alone
+> therefore works in one shell and silently reaches nobody in the other, with
+> identical console output in both cases — the canonical record is written, so
+> nothing appears to fail.
 
 ## 3. Verification (mandatory)
 
