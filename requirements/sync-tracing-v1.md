@@ -105,6 +105,18 @@ Trace-checkable invariants (non-exhaustive):
 | SYNC-06 | two concurrently live `session-register` for one `(local, remote, remoteInstance)` triple without an intervening `session-close` |
 | SYNC-14 | two `want-armed` for the same hash in flight simultaneously across associations sharing a log |
 | SYNC-18 | `block-stream-begin` for a hash the sender never reported holding |
+| SYNC-18a | a `want` for a hash the peer announced in a `have`, with no `data`/block arrival within a stated window |
+| SYNC-18b | a locally-announced `have` hash later reported as missing when the peer wants it |
+
+> **Rationale (SYNC-18a/b).** SYNC-18 lets a sender stay silent about a block
+> it does not hold — absence is normal for a partial replica. It does **not**
+> license silence about a block the sender *advertised*: `have(H)` is a
+> promise, and an unanswered `want(H)` against that promise is a fault. A
+> consumer that cannot tell the two apart either flags correct behaviour
+> (every want to a partial replica ages into a warning) or hides the real one
+> among them. Implementations MUST therefore make the announcing peer
+> identifiable per hash, and SHOULD report the unanswered-promise case
+> distinctly from the licensed-silence case.
 | SYNC-21a | a `delta` request with no terminal `have` (`more: false`, matching `fromCursor`) |
 | SYNC-21g | resume-walk pagination advancing on a push-hint `have` (no `fromCursor`) |
 | DISC-27 | `hello` where `remoteProfile == localProfile` **and** `remoteInstance == localInstance` not rejected as loopback |
